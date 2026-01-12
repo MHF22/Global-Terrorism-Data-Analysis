@@ -1,6 +1,5 @@
 import streamlit as st
 import numpy as np
-import matplotlib.pyplot as plt
 import pandas as pd
 import time
 
@@ -48,10 +47,6 @@ region_df = attacks_df.groupby("region_txt", as_index = False).agg({"nkill" : ["
 year_df = attacks_df.groupby("iyear", as_index = False).agg({"nkill" : ["mean", "count"]})
 
 #Visualizations:
-
-#Pie chart using df grouped by region
-pie_chart = plt.pie(region_df.iloc[:, 1], labels = region_df["region_txt"], shadow = True, autopct = "%1.1f%%")
-# plt.title("Percentage of Attacks by Region(Pie Chart)")
 
 #grouping number of attacks(which is just number of data points for each year) by year to be able to plot
 attacks_by_year = attacks_df.groupby("iyear")["country_txt"].agg("count")
